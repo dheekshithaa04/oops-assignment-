@@ -1,0 +1,22 @@
+import java.util.*;
+
+public class SimpleDuplicate {
+    public static <T> T findFirstDuplicate(List<T> list) {
+        HashSet<T> set = new HashSet<>();
+        for (T item : list) {
+            if (set.contains(item)) {
+                return item; 
+            }
+            set.add(item);
+        }
+        return null; 
+    }
+
+    public static void main(String[] args) {
+        List<Integer> numbers = Arrays.asList(1, 4, 2, 5, 4, 6, 2);
+        System.out.println("First duplicate: " + findFirstDuplicate(numbers));
+
+        List<String> words = Arrays.asList("cat", "dog", "rat", "cat", "bat");
+        System.out.println("First duplicate: " + findFirstDuplicate(words));
+    }
+}
